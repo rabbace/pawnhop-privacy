@@ -30,8 +30,8 @@ if(tr){
 if(valid){
  by('invite').hidden=false;by('title').textContent=tr?'Beni geçebilir misin?':'Can you beat me?';
  by('score').textContent=value.split('-')[1];
- by('code').textContent=value+'  ⧉';
- by('code').onclick=async()=>{try{await navigator.clipboard.writeText(value);by('code').textContent=value+'  ✓'}catch{prompt(tr?'Kodu kopyala':'Copy code',value)}};
+ by('code').textContent=value+(tr?' · Kopyala':' · Copy');
+ by('code').onclick=async()=>{try{await navigator.clipboard.writeText(value);by('code').textContent=value+(tr?' · Kopyalandı':' · Copied')}catch{prompt(tr?'Kodu kopyala':'Copy code',value)}};
 }
 const scheme='pawnhop://play'+query;
 by('open').href=scheme;
