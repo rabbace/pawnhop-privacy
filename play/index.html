@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="apple-itunes-app" content="app-id=6848793216">
+<title>Pawnhop · ♟</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 24%,#204a46,#0b2025 60%,#08141f);min-height:100svh;display:grid;place-items:center;color:#f5fffb;font:17px/1.45 system-ui,sans-serif;text-align:center}
+main{width:min(100%,425px);padding:38px 22px}h1{font-size:24px;margin:0;letter-spacing:.02em}svg{width:157px;margin:20px 0 0;filter:drop-shadow(0 0 17px #68fff451)}h2{font-size:28px;line-height:1.2;margin:8px 0 18px}strong{font-size:58px;line-height:1.1}a,button{display:block;text-decoration:none;color:inherit;background:#ffffff0c;border:1px solid #ffffff35;border-radius:16px;padding:14px 8px;font:600 16px system-ui;cursor:pointer}
+#open{background:#a8f0dd;color:#092726;font-size:19px;margin:22px 0 11px}nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}#code{width:100%;font:600 16px monospace;margin-top:8px;letter-spacing:.04em}p,footer a{font-size:14px;color:#bbd2cf}footer a{background:none;border:none;font-weight:400}a:focus-visible,button:focus-visible{outline:3px solid gold} [hidden]{display:none}
+</style></head><body><main>
+<h1>Pawnhop</h1>
+<svg viewBox="0 0 160 146" aria-hidden="true"><path fill="#31867c" d="M5 97 80 135 155 97V107L80 145 5 107Z"/><path fill="#61bca9" d="M5 97 80 59 155 97 80 135Z"/><ellipse cx="80" cy="97" rx="36" ry="18" fill="none" stroke="#d1fff2" opacity=".6"/><g fill="#dbfff5"><circle cx="80" cy="34" r="18"/><path d="M64 50H96Q100 57 90 60Q89 79 106 94Q109 108 80 108Q51 108 54 94Q71 79 70 60Q60 57 64 50"/></g></svg>
+<h2 id="title">One touch. One more jump.</h2>
+<strong id="score"></strong>
+<a id="open" href="pawnhop://play">Open Pawnhop</a>
+<nav id="shops"><a id="ios" href="https://apps.apple.com/app/id6848793216">App Store</a><a id="android" href="https://play.google.com/store/apps/details?id=com.rabbace.pawnhop">Google Play</a></nav>
+<section id="invite" hidden><p id="help">After installing, return to this link or paste the code into Pawnhop.</p><button id="code"></button></section>
+<footer><a href="../" id="privacy">Privacy</a></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id),tr=navigator.language.startsWith('tr');
+const ua=navigator.userAgent,android=/Android/i.test(ua);
+const value=new URLSearchParams(location.search).get('c')||'';
+const valid=/^(?:D\d{8}|KN[A-Z0-9]{1,7}|[CRSMAJI][ENH][A-Z0-9]{1,7})-\d{1,12}$/.test(value);
+const query=valid?'?c='+value:'';
+if(tr){
+ by('open').textContent='Oyunda aç';by('title').textContent='Tek dokunuşla zıpla.';
+ by('privacy').textContent='Gizlilik';by('help').textContent='Kurulumdan sonra bu bağlantıya dön veya aşağıdaki kodu kopyalayıp oyundaki Kod alanına yapıştır.';
+}
+if(valid){
+ by('invite').hidden=false;by('title').textContent=tr?'Beni geçebilir misin?':'Can you beat me?';
+ by('score').textContent=value.split('-')[1];
+ by('code').textContent=value+'  ⧉';
+ by('code').onclick=async()=>{try{await navigator.clipboard.writeText(value);by('code').textContent=value+'  ✓'}catch{prompt(tr?'Kodu kopyala':'Copy code',value)}};
+}
+const scheme='pawnhop://play'+query;
+by('open').href=scheme;
+if(android){
+ by('shops').prepend(by('android'));
+ by('open').href='intent://play'+query+'#Intent;scheme=pawnhop;package=com.rabbace.pawnhop;S.browser_fallback_url='+encodeURIComponent(by('android').href)+';end';
+}
+</script></body></html>
